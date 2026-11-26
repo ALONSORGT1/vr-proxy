@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>vr-proxy · Práctica 3.3</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1.25rem;color:#183b4e;line-height:1.6;background:#f4f1ea}
+    code{background:#fff;padding:.1rem .35rem;border-radius:4px}
+    .estado{padding:.75rem 1rem;border-radius:8px;background:#fff;border:1px solid #dcd6ca}
+  </style>
+</head>
+<body>
+  <h1>vr-proxy</h1>
+  <p>Proxy inverso REST de la Práctica 3.3. Reenvía <code>/api/*</code> por HTTPS al backend en EC2 (Nginx → FastAPI). Así los frontends publicados en GitHub Pages evitan Mixed Content.</p>
+  <ul>
+    <li>No almacena datos ni guarda en caché respuestas dinámicas: FastAPI responde con <code>Cache-Control: no-store</code>.</li>
+    <li>No agrega cabeceras CORS: CORS lo resuelve FastAPI con orígenes exactos.</li>
+    <li>El WebSocket <code>wss://…/ws/monitor</code> <strong>no</strong> pasa por aquí: va directo a Nginx.</li>
+  </ul>
+  <p class="estado" role="status">Comprobación: <a href="/api/health">/api/health</a> · <a href="/api/ready">/api/ready</a></p>
+</body>
+</html>
