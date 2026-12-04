@@ -1,6 +1,17 @@
 {
+  "functions": {
+    "api/monitor-ws.js": {
+      "maxDuration": 300
+    }
+  },
   "rewrites": [
-    {"source": "/ws/monitor", "destination": "https://geoplay.duckdns.org/ws/monitor"},
-    {"source": "/api/:path*", "destination": "https://geoplay.duckdns.org/api/:path*"}
+    {
+      "source": "/ws/monitor",
+      "destination": "/api/monitor-ws"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://geoplay.duckdns.org/api/:path*"
+    }
   ]
 }
